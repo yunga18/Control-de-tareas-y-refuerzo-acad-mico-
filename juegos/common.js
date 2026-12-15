@@ -2,7 +2,8 @@
 // Barra del aula virtual (estilo LMS) y registro de la última actividad abierta.
 // Los juegos mantienen sus propios avances locales.
 (()=>{
-const GAMES={mcm:['Isla MCM','matematicas'],fracciones:['Misión Fracciones','matematicas'],operaciones:['Taller de fracciones','matematicas'],jerarquia:['Jerarquía de operaciones','matematicas'],bioexploradores:['Bioexploradores','ciencias'],endocrino:['Misión Endocrina','ciencias'],oraciones:['El taller de las oraciones','lengua']};
+const GAMES={mcm:['Isla MCM','matematicas'],fracciones:['Misión Fracciones','matematicas'],operaciones:['Taller de fracciones','matematicas'],jerarquia:['Jerarquía de operaciones','matematicas'],bioexploradores:['Bioexploradores','ciencias'],endocrino:['Misión Endocrina','ciencias'],oraciones:['El taller de las oraciones','lengua'],multiplicacion:['Repaso de multiplicaciones','matematicas'],romanos:['Números romanos','matematicas'],'bingo-romano':['Bingo romano','matematicas']};
+const TRACKED=Object.keys(GAMES).filter(g=>g!=='bingo-romano');
 const COURSES={matematicas:'Matemáticas',ciencias:'Ciencias Naturales',lengua:'Lengua y Literatura'};
 const id=location.pathname.split('/').filter(Boolean).at(-2),game=GAMES[id];
 const E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -17,5 +18,5 @@ if(bar&&game){
  bar.innerHTML=`<nav class="ys-navbar" aria-label="Aula virtual"><a class="ys-brand" href="${root}#inicio"><span class="ys-mark">YS</span><span class="ys-name">Yunga School</span></a><div class="ys-links"><a href="${root}#inicio">Área personal</a><a class="active" href="${root}#cursos">Mis cursos</a><a href="${root}#progreso">Calificaciones</a></div><a class="ys-user" href="${root}#progreso" title="${E(name)}"><span class="ys-avatar">${E(initials)}</span><span class="ys-username">${E(name)}</span></a></nav><div class="ys-pagebar"><ol class="ys-crumbs" aria-label="Ruta de navegación"><li><a href="${root}#cursos">Mis cursos</a></li><li><a href="${root}#${course}">${COURSES[course]}</a></li><li aria-current="page">${game[0]}</li></ol><a class="ys-back" href="${root}#${course}">← Volver al curso</a></div>`;
  document.body.classList.add('ys-in-lms');
 }
-if(game)try{meta.lastGame=id;localStorage.setItem('yunga-school-focus-v1',JSON.stringify(meta));}catch{const p=document.createElement('p');p.className='school-save-notice';p.textContent='Este navegador no permite guardar el avance. Puedes jugar, pero tu progreso podría perderse al cerrar.';bar?.after(p);}
+if(TRACKED.includes(id))try{meta.lastGame=id;localStorage.setItem('yunga-school-focus-v1',JSON.stringify(meta));}catch{const p=document.createElement('p');p.className='school-save-notice';p.textContent='Este navegador no permite guardar el avance. Puedes jugar, pero tu progreso podría perderse al cerrar.';bar?.after(p);}
 })();

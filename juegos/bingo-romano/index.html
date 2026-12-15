@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10387b">
+<title>Bingo romano · Yunga School</title>
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../aula.css"><link rel="stylesheet" href="../quiz.css"><link rel="stylesheet" href="../common.css">
+</head>
+<body>
+<div class="school-return"><a href="../../index.html#matematicas"><span>YS</span> ← Volver a Yunga School</a><small>MATEMÁTICAS</small></div>
+<header><button id="home" class="brand">Bingo romano</button><span class="stars">Actividad en clase</span></header>
+<main id="app">
+ <nav class="tabs" role="tablist" aria-label="Secciones del bingo">
+  <button role="tab" data-tab="como">📖 Cómo se juega</button>
+  <button role="tab" data-tab="jugar">🎟 Mi cartón</button>
+  <button role="tab" data-tab="cantar">📣 Cantar números</button>
+  <button role="tab" data-tab="imprimir">🖨 Imprimir cartones</button>
+ </nav>
+
+ <section class="panel" id="panel-como">
+  <section class="hero"><span class="eyebrow">MATEMÁTICAS · NÚMEROS ROMANOS</span><h1>Bingo romano</h1><p>En tu cartón los números están escritos en romano, pero se cantan en números normales. Solo puedes marcar si sabes cómo se escribe ese número en romano.</p></section>
+  <section class="learn"><h2>Cómo se juega</h2><div class="rules">
+   <div class="rule"><b>1 · Cada estudiante tiene un cartón</b>Ábrelo en «Mi cartón» o imprime cartones en papel. Cada cartón tiene un código, por ejemplo <em>75-4821</em>.</div>
+   <div class="rule"><b>2 · La o el docente canta números</b>En «Cantar números» aparece un número normal, por ejemplo <em>14</em>. También puede leerse en voz alta.</div>
+   <div class="rule"><b>3 · Piensa y marca</b>Convierte el número a romano en tu cabeza. Si en tu cartón está <em>XIV</em>, márcalo. ¡No hay pistas en el cartón!</div>
+   <div class="rule"><b>4 · ¡Bingo!</b>Gana quien completa una línea (fila, columna o diagonal) o, si así lo deciden, el cartón lleno. Se verifica con el código del cartón.</div></div>
+   <p class="note">Columnas: B tiene los números más pequeños y O los más grandes. El centro es libre. ¿Necesitas repasar? Abre <a href="../romanos/index.html">Números romanos</a>.</p>
+   <div class="actions"><button class="primary" data-goto="jugar">Jugar con mi cartón →</button><button class="secondary" data-goto="cantar">Soy docente: cantar números</button></div></section>
+ </section>
+
+ <section class="panel" id="panel-jugar" hidden>
+  <div class="play-layout"><div id="player-card"></div>
+  <aside class="side-card"><h2>Mi cartón</h2><p>Código: <span class="code" id="player-code"></span></p><p class="tiny">Toca un número romano para marcarlo o desmarcarlo.</p>
+   <button class="primary wide" id="shout">¡Bingo!</button><p class="feedback good" id="bingo-msg" hidden></p>
+   <button class="secondary wide" id="clear-marks">Quitar todas las marcas</button>
+   <hr><label for="player-range"><b>Cartón nuevo</b></label><div class="row"><select id="player-range"><option value="50">Del 1 al 50</option><option value="75" selected>Del 1 al 75</option><option value="100">Del 1 al 100</option></select><button class="secondary" id="new-card">Generar</button></div>
+   <label for="player-load"><b>Usar un código</b></label><div class="row"><input id="player-load" placeholder="75-4821" autocomplete="off"><button class="secondary" id="load-card">Cargar</button></div>
+   <p class="tiny">Si tu docente te dio un cartón impreso, escribe su código para tenerlo también en pantalla.</p></aside></div>
+ </section>
+
+ <section class="panel" id="panel-cantar" hidden>
+  <div class="caller-layout"><div class="caller-main">
+   <div class="current" id="current" aria-live="assertive"></div>
+   <div class="actions"><button class="primary big-btn" id="call">📣 Cantar número</button><span id="called-count" class="tiny"></span></div>
+   <div class="board" id="board" aria-label="Números cantados"></div></div>
+  <aside class="side-card"><h2>Partida</h2>
+   <label for="caller-range"><b>Números</b></label><div class="row"><select id="caller-range"><option value="50">Del 1 al 50</option><option value="75">Del 1 al 75</option><option value="100">Del 1 al 100</option></select><button class="secondary" id="new-game">Nueva partida</button></div>
+   <label class="check"><input type="checkbox" id="caller-voice"> Leer el número en voz alta</label>
+   <label class="check"><input type="checkbox" id="caller-reveal"> Mostrar siempre el número en romano</label>
+   <hr><h3>Verificar un cartón</h3><div class="row"><label class="sr-only" for="verify-code">Código del cartón</label><input id="verify-code" placeholder="75-4821" autocomplete="off"><button class="secondary" id="verify">Verificar</button></div>
+   <h3>Últimos números</h3><ol class="history" id="history"></ol></aside></div>
+  <div id="verify-out"></div>
+ </section>
+
+ <section class="panel" id="panel-imprimir" hidden>
+  <div class="print-controls"><label for="print-count"><b>Cantidad</b></label><input id="print-count" type="number" min="1" max="40" value="6"><label for="print-range"><b>Números</b></label><select id="print-range"><option value="50">Del 1 al 50</option><option value="75" selected>Del 1 al 75</option><option value="100">Del 1 al 100</option></select><button class="secondary" id="make-print">Generar otros cartones</button><button class="primary" id="do-print">🖨 Imprimir</button></div>
+  <p class="tiny" id="print-list"></p>
+  <div class="print-area" id="print-area"></div>
+ </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="../romanos/data.js"></script><script src="bingo.js"></script><script src="../common.js"></script>
+</body>
+</html>

@@ -173,7 +173,7 @@ body.drawer-open .drawer{transform:none;visibility:visible}
 .act-icon .ico{width:22px;height:22px}
 .act-icon.sm{width:34px;height:34px}.act-icon.sm .ico{width:18px;height:18px}
 .act-icon.xs{display:inline-grid;width:24px;height:24px;border-radius:5px;margin-right:8px;vertical-align:middle}.act-icon.xs .ico{width:14px;height:14px}
-.act-icon.game{background:#7a4cc2}.act-icon.quiz{background:#c2366a}.act-icon.lesson{background:#1c7f8c}
+.act-icon.game{background:#7a4cc2}.act-icon.bingo{background:#d9822b}.act-icon.quiz{background:#c2366a}.act-icon.lesson{background:#1c7f8c}
 .act-icon .emoji{font-size:1.3rem;line-height:1}
 .act-icon.game:has(.emoji){background:#efe8fa}
 .act-body{flex:1;min-width:0}
@@ -196,6 +196,10 @@ body.drawer-open .drawer{transform:none;visibility:visible}
 .sentence-parts .subject{background:#e8eef8;border-color:#b8c9e8;color:#173f7d}
 .sentence-parts .verb{background:#fbe7ec;border-color:#efb9c6;color:#9b1d3b}
 .sentence-parts .complement{background:#eee6f6;border-color:#cfbbe3;color:#5c2f7a}
+
+.roman-strip{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.roman-strip span{display:flex;flex-direction:column;align-items:center;min-width:56px;padding:6px 8px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-soft);font-size:.8rem;color:var(--muted)}
+.roman-strip b{font:700 1.3rem Georgia,"Times New Roman",serif;color:var(--primary)}
 
 /* ---------- Calificaciones ---------- */
 .grade-block .block-head b{font-size:1.05rem}
