@@ -207,4 +207,8 @@ window.addEventListener('storage',()=>render());window.addEventListener('pagesho
 let lastWide=window.innerWidth>=1000;window.addEventListener('resize',()=>{const wide=window.innerWidth>=1000;if(wide!==lastWide&&!$('#drawer').hidden)setDrawer(wide&&ui().drawer);lastWide=wide;});
 render();
 try{localStorage.setItem('yunga-school-storage-test','1');localStorage.removeItem('yunga-school-storage-test');}catch{const p=document.createElement('p');p.className='alert';p.textContent='Este navegador no permite guardar el progreso. Puedes practicar, pero tus logros podrían perderse al cerrar.';$('#main').prepend(p);}
-if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+/* Actualización automática: busca una versión nueva al abrir y al volver a la pestaña,
+   y recarga sola cuando la nueva versión toma el control. */
+if('serviceWorker'in navigator){const hadController=!!navigator.serviceWorker.controller;let reloaded=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController&&!reloaded){reloaded=true;location.reload();}});
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{});});}).catch(()=>{});}
