@@ -37,11 +37,11 @@ El progreso se guarda **en el navegador del dispositivo**, con estas claves: `is
 
 En **Mi progreso** puedes guardar y restaurar una copia JSON, o borrar las pruebas de un juego o de todos. El borrado pide confirmación y conserva el alias. El progreso no se sincroniza entre dispositivos. Las copias de la plataforma docente anterior tienen otro formato y no se importan aquí. El progreso de los juegos en los dominios originales de Sites pertenece a esos otros navegadores/orígenes y no se traslada automáticamente.
 
-El service worker guarda la portada y todos los archivos de los juegos después de una primera carga completa con Internet. A continuación se puede practicar sin conexión en navegadores compatibles. La aplicación es estática, no utiliza APIs de pago, análisis automático de exposiciones ni IA en ejecución. Las estrellas indican práctica, no una calificación ni una promoción oficial.
+El service worker guarda la portada y todos los archivos de los juegos después de una primera carga completa con Internet. A continuación se puede practicar sin conexión en navegadores compatibles. Con Internet, siempre se pide primero la versión más reciente de cada archivo (red primero) y la copia guardada solo se usa sin conexión. Cuando se publica una versión nueva, las pestañas abiertas se recargan solas y conservan la sección en la que estaban. La aplicación es estática, no utiliza APIs de pago, análisis automático de exposiciones ni IA en ejecución. Las estrellas indican práctica, no una calificación ni una promoción oficial.
 
 ## Desarrollo y publicación
 
-No requiere compilación. Ejecuta `python -m http.server 8080` en esta carpeta para revisar la web localmente. Publica la rama `main`, carpeta raíz, con GitHub Pages. Al actualizar archivos del caché, cambia su versión y comprueba la lista `ASSETS` de `sw.js`.
+No requiere compilación. Ejecuta `python -m http.server 8080` en esta carpeta para revisar la web localmente. Publica la rama `main`, carpeta raíz, con GitHub Pages. Al publicar cambios, sube la versión de `CACHE` en `sw.js` para que las pestañas abiertas se recarguen solas, y agrega los archivos nuevos a la lista `ASSETS`.
 
 Archivos principales: `index.html`, `styles.css`, `app.js`, `sw.js`, `manifest.webmanifest`, `assets/` y `juegos/`. `juegos/operaciones/data.js` define las misiones y el cálculo racional de las respuestas.
 
