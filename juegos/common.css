@@ -1,1 +1,28 @@
-.school-return{background:#10387b;color:#fff;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;font:600 12px/1.4 system-ui,sans-serif}.school-return a{color:#fff!important;text-decoration:none!important;display:flex;align-items:center;gap:10px}.school-return a:focus-visible{outline:2px solid #fff;outline-offset:4px}.school-return span{background:#fff;color:#10387b;border-bottom:3px solid #d42c49;border-radius:7px;padding:4px 6px;font-size:11px}.school-return small{font-size:9px;letter-spacing:1px}.school-save-notice{margin:0;padding:8px 16px;background:#fff0da;color:#673d00;font:12px/1.5 system-ui;text-align:center}@media(max-width:500px){.school-return{padding:10px 14px}.school-return small{display:none}}
+/* Barra común del aula virtual para todos los juegos (estilo LMS) */
+.school-return{font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:#1d2125;border-bottom:1px solid #dee2e6;min-height:60px;display:flex;align-items:center;gap:12px;padding:0 16px}
+.school-return a{color:#1858b8;text-decoration:none}
+.school-return small{font-size:11px;letter-spacing:.5px;color:#6a737b}
+.school-return>a span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:6px;background:#10387b;color:#fff;font-size:11px;margin-right:6px;box-shadow:inset 0 -3px 0 #c8213f}
+.school-return.ys-lms{display:block;padding:0;min-height:0;border:0}
+.ys-navbar{display:flex;align-items:center;gap:6px;height:60px;padding:0 16px;border-bottom:1px solid #dee2e6;box-shadow:0 2px 4px rgba(0,0,0,.06);background:#fff}
+.ys-brand{display:flex;align-items:center;gap:10px;color:#1d2125!important;font-weight:700;font-size:16px;margin-right:12px;white-space:nowrap}
+.ys-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:6px;background:#10387b;color:#fff;font-size:12px;box-shadow:inset 0 -3px 0 #c8213f}
+.ys-links{display:flex;align-self:stretch;overflow-x:auto;scrollbar-width:none}
+.ys-links a{display:flex;align-items:center;padding:0 12px;color:#1d2125!important;border-bottom:3px solid transparent;border-top:3px solid transparent;white-space:nowrap}
+.ys-links a:hover{background:#f8f9fa}
+.ys-links a.active{border-bottom-color:#10387b;font-weight:600}
+.ys-user{margin-left:auto;display:flex;align-items:center;gap:8px;color:#1d2125!important;max-width:200px}
+.ys-username{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.ys-avatar{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#f1f3f5;border:1px solid #dee2e6;font-size:12px;font-weight:700;flex:none}
+.ys-pagebar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 24px;background:#f8f9fa;border-bottom:1px solid #dee2e6;font-size:13px}
+.ys-crumbs{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.ys-crumbs li+li:before{content:'/';color:#6a737b;margin-right:6px}
+.ys-crumbs [aria-current]{color:#6a737b}
+.ys-back{border:1px solid #10387b;border-radius:6px;padding:4px 10px;color:#10387b!important;background:#fff;white-space:nowrap}
+.ys-back:hover{background:#e8eef8}
+.school-return a:hover{text-decoration:underline}.school-return .ys-back:hover,.school-return .ys-brand:hover,.school-return .ys-user:hover,.school-return .ys-links a:hover{text-decoration:none}
+.school-return a:focus-visible{outline:2px solid #10387b;outline-offset:2px}
+.school-save-notice{margin:0;padding:8px 16px;background:#fff3d6;color:#5c3d00;font:13px/1.5 system-ui,sans-serif;text-align:center;border-bottom:1px solid #f0d9a0}
+/* Tono más sobrio para las portadas de los juegos */
+body.ys-in-lms .hero{border-radius:8px!important}
+@media(max-width:700px){.ys-name,.ys-username{display:none}.ys-pagebar{padding:8px 12px}.ys-crumbs li:first-child{display:none}.ys-links a{padding:0 8px}}

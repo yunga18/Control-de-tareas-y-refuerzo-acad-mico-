@@ -2,8 +2,23 @@
 
 Un espacio de práctica para **una estudiante de sexto de EGB**, con juegos integrados en GitHub Pages. La portada organiza los juegos en tres categorías: **Matemáticas, Ciencias Naturales y Lengua y Literatura**, además de Inicio y Mi progreso. Conserva los colores azul, rojo y blanco.
 
+## Diseño: aula virtual
+
+La interfaz sigue el estilo de una plataforma LMS como Moodle:
+
+- **Área personal** (`#inicio`): cursos accedidos recientemente, línea de tiempo con las siguientes actividades, bloque «Continuar», resumen de progreso e insignias.
+- **Mis cursos** (`#cursos`): vista general con filtro (en progreso, sin empezar, completados), búsqueda y vista de tarjeta o lista.
+- **Páginas de curso** (`#matematicas`, `#ciencias`, `#lengua`): temas plegables, actividades con icono por tipo (juego, práctica, lección), estado de finalización (Por hacer, En curso, Hecho) e índice del curso en un cajón lateral.
+- **Calificaciones** (`#progreso`): tabla por curso con retos, estrellas y porcentaje, insignias y copia de seguridad.
+- Los juegos muestran la misma barra superior y una ruta de navegación (Mis cursos / Curso / Actividad) con «Volver al curso», generadas por `juegos/common.js` y `juegos/common.css`.
+
+Los cursos, temas y actividades se definen en `COURSES` dentro de `app.js`. Las claves de progreso no cambian. La preferencia de vista y del cajón lateral se guarda en `yunga-school-ui-v1`.
+
 ## Juegos
 
+- **Repaso de multiplicaciones:** 23 retos. Explicación, propiedades, trucos y tabla de multiplicar interactiva con arreglos de puntos; tablas del 2 al 10, tablas mezcladas (respuesta escrita), factor que falta, multiplicación de varias cifras por partes y problemas.
+- **Números romanos:** 12 retos. Los siete símbolos, cuatro reglas, convertidor en ambos sentidos (1 a 3999) y juegos para leer, escribir con los símbolos, detectar escrituras incorrectas y ordenar.
+- **Bingo romano:** actividad en clase, sin estrellas. Los cartones muestran números romanos y se cantan números normales: solo se marca si se sabe cómo se escribe en romano. Tiene cartón en pantalla, cantador para docentes (al azar, con voz opcional y tablero), verificación de cartones por código (por ejemplo `75-4821`) e impresión de hasta 40 cartones distintos.
 - **Jerarquía de operaciones:** 26 retos de resolver paso a paso, completar caminos, unir resultados y detectar el primer error. Solo suma, resta, multiplicación y división con números naturales; × y ÷ tienen la misma prioridad, luego + y −, siempre de izquierda a derecha dentro de cada nivel. No incluye paréntesis, potencias ni raíces.
 - **El taller de las oraciones:** 20 retos de identificar, completar, unir y ordenar sujeto, verbo y complemento. Incluye explicación interactiva, concordancia y distinción entre verbo y predicado. Los juegos practican un modelo S–V–C explícito, sin afirmar que sea el único orden gramatical.
 
@@ -18,7 +33,7 @@ Los juegos viven en `juegos/`, se abren dentro de la misma web y tienen un enlac
 
 Abre https://yunga18.github.io/Control-de-tareas-y-refuerzo-acad-mico-/ . Puedes cambiar el alias de la estudiante desde el botón de perfil. No hay registro, selector de estudiantes ni configuración de base de datos en esta versión.
 
-El progreso se guarda **en el navegador del dispositivo**, con estas claves: `islaMcmProgressV1`, `fractionMissionV1`, `yungaOperationsV1`, `bioexploradores-v1`, `yungaJerarquiaV1`, `yungaOracionesV1` y `yunga-school-focus-v1`. La portada lee el avance de los seis juegos. Se conservan los mejores resultados; repetir no reduce las estrellas. Las actividades en curso no se conservan al abandonar o recargar su página.
+El progreso se guarda **en el navegador del dispositivo**, con estas claves: `islaMcmProgressV1`, `fractionMissionV1`, `yungaOperationsV1`, `bioexploradores-v1`, `yungaJerarquiaV1`, `yungaOracionesV1`, `yungaEndocrinoV1`, `yungaMultiplicacionV1`, `yungaRomanosV1` y `yunga-school-focus-v1`. El bingo guarda la partida en `yungaBingoRomanoV1` y el cartón en `yungaBingoCartonV1`. La portada lee el avance de los seis juegos. Se conservan los mejores resultados; repetir no reduce las estrellas. Las actividades en curso no se conservan al abandonar o recargar su página.
 
 En **Mi progreso** puedes guardar y restaurar una copia JSON, o borrar las pruebas de un juego o de todos. El borrado pide confirmación y conserva el alias. El progreso no se sincroniza entre dispositivos. Las copias de la plataforma docente anterior tienen otro formato y no se importan aquí. El progreso de los juegos en los dominios originales de Sites pertenece a esos otros navegadores/orígenes y no se traslada automáticamente.
 
@@ -36,4 +51,4 @@ Los archivos antiguos de autenticación, currículo, documentación docente y SQ
 
 La copia actual usa versión 2 e incluye los seis juegos (96 retos en total). Se pueden restaurar copias de versión 1: se recuperan los cuatro juegos anteriores y se conserva el progreso actual de Jerarquía y Oraciones. El reinicio permite elegir un juego o todos y conserva el alias. Añadir categorías no borra el progreso anterior.
 
-Verifica las respuestas con `node tests/math.mjs` y `node tests/categories.mjs`.
+Verifica las respuestas con `node tests/math.mjs`, `node tests/categories.mjs` y `node tests/romanos.mjs`. Multiplicaciones y Números romanos usan el motor común `juegos/quiz-engine.js` y los estilos `juegos/quiz.css`. Las copias de versión 4 incluyen Multiplicaciones y Números romanos; al restaurar copias anteriores se conserva el progreso actual de esos juegos.
