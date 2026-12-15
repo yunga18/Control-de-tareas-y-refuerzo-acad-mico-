@@ -2,6 +2,18 @@
 
 Un espacio de práctica para **una estudiante de sexto de EGB**, con juegos integrados en GitHub Pages. La portada organiza los juegos en tres categorías: **Matemáticas, Ciencias Naturales y Lengua y Literatura**, además de Inicio y Mi progreso. Conserva los colores azul, rojo y blanco.
 
+## Diseño: aula virtual
+
+La interfaz sigue el estilo de una plataforma LMS como Moodle:
+
+- **Área personal** (`#inicio`): cursos accedidos recientemente, línea de tiempo con las siguientes actividades, bloque «Continuar», resumen de progreso e insignias.
+- **Mis cursos** (`#cursos`): vista general con filtro (en progreso, sin empezar, completados), búsqueda y vista de tarjeta o lista.
+- **Páginas de curso** (`#matematicas`, `#ciencias`, `#lengua`): temas plegables, actividades con icono por tipo (juego, práctica, lección), estado de finalización (Por hacer, En curso, Hecho) e índice del curso en un cajón lateral.
+- **Calificaciones** (`#progreso`): tabla por curso con retos, estrellas y porcentaje, insignias y copia de seguridad.
+- Los juegos muestran la misma barra superior y una ruta de navegación (Mis cursos / Curso / Actividad) con «Volver al curso», generadas por `juegos/common.js` y `juegos/common.css`.
+
+Los cursos, temas y actividades se definen en `COURSES` dentro de `app.js`. Las claves de progreso no cambian. La preferencia de vista y del cajón lateral se guarda en `yunga-school-ui-v1`.
+
 ## Juegos
 
 - **Jerarquía de operaciones:** 26 retos de resolver paso a paso, completar caminos, unir resultados y detectar el primer error. Solo suma, resta, multiplicación y división con números naturales; × y ÷ tienen la misma prioridad, luego + y −, siempre de izquierda a derecha dentro de cada nivel. No incluye paréntesis, potencias ni raíces.

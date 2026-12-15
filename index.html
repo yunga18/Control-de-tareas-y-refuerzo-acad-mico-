@@ -1,4 +1,56 @@
 <!doctype html>
 <html lang="es">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10387b"><meta name="description" content="El espacio de práctica de una exploradora: Matemáticas, Ciencias Naturales y Lengua y Literatura con juegos interactivos."><title>Yunga School · Mi aventura de aprender</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css"></head>
-<body><a class="skip" href="#main">Ir al contenido</a><header class="site-header"><div class="header-inner"><a class="brand" href="#inicio"><span class="brand-mark">YS</span><span>Yunga School<small>MI AVENTURA DE APRENDER</small></span></a><nav aria-label="Secciones"><a href="#inicio" data-route="inicio">Inicio</a><a href="#matematicas" data-route="matematicas">Matemáticas</a><a href="#ciencias" data-route="ciencias" aria-label="Ciencias Naturales">Ciencias</a><a href="#lengua" data-route="lengua" aria-label="Lengua y Literatura">Lengua</a><a href="#progreso" data-route="progreso">Progreso</a></nav><button id="profile-button" class="profile-button" aria-label="Cambiar nombre de la estudiante"><span class="avatar">✦</span><span id="profile-name">Exploradora</span></button></div></header><main id="main" tabindex="-1"></main><footer><span><b>Yunga School</b> · Un pequeño reto, un nuevo descubrimiento.</span><span>6.º EGB · A tu ritmo</span></footer><dialog id="dialog"><div id="dialog-content"></div><button id="close-dialog" class="close-dialog" aria-label="Cerrar ventana">×</button></dialog><div id="toast" role="status" aria-live="polite"></div><script src="app.js"></script></body></html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Aula virtual de práctica para 6.º EGB: cursos de Matemáticas, Ciencias Naturales y Lengua y Literatura con actividades interactivas.">
+<title>Yunga School · Aula virtual</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido principal</a>
+<header class="navbar">
+  <button id="drawer-toggle" class="icon-btn drawer-toggle" aria-controls="drawer" aria-expanded="false" aria-label="Abrir el índice del curso" hidden>
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <a class="brand" href="#inicio"><span class="brand-mark">YS</span><span class="brand-name">Yunga School</span></a>
+  <nav class="primary-nav" aria-label="Navegación principal">
+    <a href="#inicio" data-route="inicio">Área personal</a>
+    <a href="#cursos" data-route="cursos">Mis cursos</a>
+    <a href="#progreso" data-route="progreso">Calificaciones</a>
+  </nav>
+  <div class="user">
+    <button id="profile-button" class="user-button" aria-haspopup="menu" aria-expanded="false" aria-controls="user-menu">
+      <span class="avatar" id="avatar" aria-hidden="true">E</span><span id="profile-name">Exploradora</span>
+      <svg class="ico caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="user-menu" id="user-menu" role="menu" hidden>
+      <button role="menuitem" data-action="profile">Editar perfil</button>
+      <a role="menuitem" href="#progreso">Calificaciones</a>
+      <a role="menuitem" href="#cursos">Mis cursos</a>
+      <hr>
+      <button role="menuitem" data-action="export">Guardar una copia</button>
+      <button role="menuitem" data-action="import">Restaurar mi copia</button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <aside id="drawer" class="drawer" aria-label="Índice del curso" hidden></aside>
+  <div class="page">
+    <main id="main" tabindex="-1"></main>
+    <footer class="site-footer">
+      <p>Usted se ha identificado como <b id="footer-name">Exploradora</b></p>
+      <p>Yunga School · Aula virtual de 6.º EGB · El progreso se guarda en este navegador.</p>
+    </footer>
+  </div>
+</div>
+<div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+<input type="file" id="import-file" accept="application/json,.json" hidden>
+<dialog id="dialog"><div id="dialog-content"></div><button id="close-dialog" class="close-dialog" aria-label="Cerrar ventana">×</button></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
