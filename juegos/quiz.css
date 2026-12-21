@@ -142,3 +142,19 @@ button.bingo-cell:hover{border-color:var(--accent)}
  .bingo-cell{border-color:#555}
  .bingo-cell.free{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* ---------- Sinónimos y antónimos ---------- */
+.word-big{font-size:40px;font-weight:800;color:var(--accent);margin:6px 0 10px}
+.word-big.hint{letter-spacing:6px;font-family:ui-monospace,Consolas,monospace;font-size:32px}
+.word-pair{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:8px 0 6px}
+.word-pair span{font-size:28px;font-weight:800;color:var(--accent);background:var(--soft);border-radius:12px;padding:8px 18px}
+.word-pair i{color:var(--muted);font-style:normal}
+.sentence-line{font-size:22px;line-height:1.5;margin:10px auto;max-width:620px}
+.sentence-line.small{font-size:inherit;display:block;margin:6px 0}
+.sentence-line mark{background:#ffe7a3;color:var(--ink);padding:1px 8px;border-radius:6px;font-weight:700}
+.syn-card{background:#e9f6ee!important}.syn-card b{color:#286143!important}
+.ant-card{background:#fff0f3!important}.ant-card b{color:#912442!important}
+.ex-row{display:block;margin-top:8px;font-size:16px}.ex-row em{font-style:normal;font-weight:700}
+.platform-cta{margin-top:18px;background:linear-gradient(120deg,#f2ebfb,#e8f1ff)}
+.platform-cta .primary{margin-top:10px}
+.choice{font-size:18px}

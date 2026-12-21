@@ -2,7 +2,7 @@
 // Barra del aula virtual (estilo LMS) y registro de la última actividad abierta.
 // Los juegos mantienen sus propios avances locales.
 (()=>{
-const GAMES={mcm:['Isla MCM','matematicas'],fracciones:['Misión Fracciones','matematicas'],operaciones:['Taller de fracciones','matematicas'],jerarquia:['Jerarquía de operaciones','matematicas'],bioexploradores:['Bioexploradores','ciencias'],endocrino:['Misión Endocrina','ciencias'],oraciones:['El taller de las oraciones','lengua'],multiplicacion:['Repaso de multiplicaciones','matematicas'],romanos:['Números romanos','matematicas'],'bingo-romano':['Bingo romano','matematicas']};
+const GAMES={mcm:['Isla MCM','matematicas'],fracciones:['Misión Fracciones','matematicas'],operaciones:['Taller de fracciones','matematicas'],jerarquia:['Jerarquía de operaciones','matematicas'],bioexploradores:['Bioexploradores','ciencias'],endocrino:['Misión Endocrina','ciencias'],oraciones:['El taller de las oraciones','lengua'],multiplicacion:['Repaso de multiplicaciones','matematicas'],romanos:['Números romanos','matematicas'],'bingo-romano':['Bingo romano','matematicas'],sinonimos:['Sinónimos y antónimos','lengua'],'camino-palabras':['Camino de palabras','lengua']};
 const TRACKED=Object.keys(GAMES).filter(g=>g!=='bingo-romano');
 const COURSES={matematicas:'Matemáticas',ciencias:'Ciencias Naturales',lengua:'Lengua y Literatura'};
 const id=location.pathname.split('/').filter(Boolean).at(-2),game=GAMES[id];
