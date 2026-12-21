@@ -1,0 +1,50 @@
+/* Camino de palabras: escenario, HUD y controles táctiles */
+html,body{overscroll-behavior:none}
+kbd{display:inline-block;border:1px solid #c9d3e2;border-bottom-width:3px;border-radius:6px;padding:0 6px;font:600 12px system-ui;background:#fff;color:var(--ink)}
+.controls-help{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 6px}
+.controls-help div{border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px;display:flex;flex-direction:column;gap:6px}
+.level{position:relative;overflow:hidden}
+.level:before{content:'';position:absolute;inset:0 0 auto;height:6px}
+.lvl-theme-0:before{background:#8fd3ff}.lvl-theme-1:before{background:#4caf50}.lvl-theme-2:before{background:#ff9f7a}.lvl-theme-3:before{background:#5b4a8f}
+#play{max-width:1000px;margin:auto}
+.hud{background:#fff;border:1px solid var(--line);border-radius:12px 12px 0 0;padding:8px 14px;border-bottom:0}
+.hud-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted)}
+.hud-dots{display:flex;gap:5px}.hud-dots i{width:12px;height:12px;border-radius:50%;background:#e2e8f0;border:2px solid #cbd5e1}.hud-dots i.on{background:#3fae5a;border-color:#2f8f47}
+.hud-stats{display:flex;gap:12px}
+.hud-goal{font-size:20px;text-align:center;padding:2px 0 4px;color:var(--ink)}
+.goal-word{color:var(--accent);font-size:24px}
+.stage{position:relative;border:1px solid var(--line);border-radius:0 0 12px 12px;overflow:hidden;background:#8fd3ff;touch-action:none;user-select:none;-webkit-user-select:none}
+#game{display:block;width:100%;height:auto;aspect-ratio:16/9;outline:none;touch-action:none}
+.msg{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(92%,620px);padding:10px 16px;border-radius:12px;font-size:15px;line-height:1.45;text-align:center;box-shadow:0 6px 18px #0003;animation:pop .25s ease-out}
+.msg.good{background:#eaf7ec;color:#22603a;border:2px solid #7ac48b}.msg.bad{background:#fff0f3;color:#8e2440;border:2px solid #e48aa0}
+.msg b{display:block}
+@keyframes pop{from{transform:translate(-50%,8px) scale(.95);opacity:0}}
+.result{position:absolute;inset:0;display:grid;place-items:center;background:#0f1a3a99;padding:12px}
+.result-card{background:#fff;border-radius:16px;padding:22px 26px;text-align:center;max-width:560px;max-height:100%;overflow:auto}
+.result-card h2{margin:6px 0}.result-card .big-stars{font-size:40px;letter-spacing:6px;color:#e0a800;margin:6px 0}.result-card .actions{justify-content:center}
+.touch{display:none;justify-content:space-between;align-items:center;gap:12px;padding:12px 4px 4px;user-select:none;-webkit-user-select:none;touch-action:none}
+.touch button{-webkit-tap-highlight-color:transparent;touch-action:none;border:0;border-radius:18px;background:var(--accent);color:#fff;font-size:30px;box-shadow:0 5px 0 #3e2165;width:78px;height:70px}
+.touch button.down{transform:translateY(4px);box-shadow:0 1px 0 #3e2165}
+.touch .pad{display:flex;gap:12px}
+.touch .jump{width:120px;height:84px;border-radius:50%;background:#d42c49;box-shadow:0 5px 0 #8e1d32;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.touch .jump small{font-size:11px;font-weight:700;margin-top:4px}
+.play-bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.rotate-tip{display:none}
+/* Pantallas táctiles: mostrar botones */
+@media (hover:none),(pointer:coarse){.touch{display:flex}}
+/* Teléfono vertical: sugerir girar */
+@media (orientation:portrait) and (max-width:700px){.rotate-tip{display:block;position:absolute;bottom:6px;left:50%;transform:translateX(-50%);background:#0009;color:#fff;font-size:11px;padding:3px 10px;white-space:nowrap;border-radius:10px;pointer-events:none;animation:fadeTip 6s forwards}}
+@keyframes fadeTip{0%,70%{opacity:1}100%{opacity:0}}
+/* Teléfono horizontal: aprovechar toda la pantalla */
+@media (orientation:landscape) and (max-height:520px){
+ .school-return,header,#play .play-bar{display:none!important}
+ main{padding:4px 8px!important}
+ #play{max-width:none;display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto 1fr;align-items:center;gap:0 8px;height:100svh}
+ .hud{grid-column:1/-1;padding:3px 10px;border-radius:10px 10px 0 0}.hud-goal{font-size:15px;padding:0}.goal-word{font-size:17px}
+ .stage{grid-column:2;height:calc(100svh - 62px);border-radius:0 0 10px 10px;display:flex;justify-content:center;background:#000}
+ #game{height:100%;width:auto;max-width:100%}
+ .touch{display:contents}.touch .pad{grid-column:1;grid-row:2;flex-direction:column}.touch .jump{grid-column:3;grid-row:2}
+ .touch button{width:66px;height:62px}.touch .jump{width:92px;height:92px}
+ .msg{font-size:13px;padding:6px 10px}
+}
+@media(max-width:700px){.controls-help{grid-template-columns:1fr}.hud-goal{font-size:16px}.goal-word{font-size:18px}.touch button{width:70px;height:64px}}
