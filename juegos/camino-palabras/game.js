@@ -3,7 +3,8 @@
    En cada tramo hay tres caminos (suelo, puente medio y puente alto). Cada camino pasa por un arco con una palabra.
    Si cruzas el arco correcto, avanzas; si no, el puente se rompe y vuelves al último punto de control. */
 const $=s=>document.querySelector(s);
-const KEY='yungaCaminoPalabrasV1',W=960,H=540,FLOOR=[460,350,240],SEC=1150,GATE=640,START=560;
+let W=960;
+const KEY='yungaCaminoPalabrasV1',H=540,FLOOR=[460,350,240],SEC=1150,GATE=640,START=560;
 const LEVELS=[
  {name:'Pradera de los sinónimos',theme:0,types:['syn','syn','syn']},
  {name:'Bosque de los antónimos',theme:1,types:['ant','ant','ant']},
@@ -144,7 +145,7 @@ function drawPlayer(){const p=player;if(!p)return;const cx=p.x+p.w/2,by=p.y+p.h;
 
 /* ---------- Bucle, interfaz y pantallas ---------- */
 function loop(t){const dt=Math.min(.033,(t-lastT)/1000||0);lastT=t;if(running){update(dt);draw();}raf=requestAnimationFrame(loop);}
-function resize(){const r=Math.min(2,window.devicePixelRatio||1);canvas.width=W*r;canvas.height=H*r;ctx.setTransform(r,0,0,r,0,0);}
+function resize(){const r=Math.min(2,window.devicePixelRatio||1);W=PlatformFS.viewWidth(960,H);canvas.width=W*r;canvas.height=H*r;ctx.setTransform(r,0,0,r,0,0);if(level)draw();}
 function updateHud(){if(!level)return;const s=level.sections.find(x=>!x.solved);
  $('#hud-level').textContent=`Nivel ${level.index+1} · ${level.L.name}`;
  $('#hud-goal').innerHTML=s?`Busca un <b>${NAME[s.type]}</b> de <b class="goal-word">«${s.word}»</b>`:'¡Llega a la bandera! 🚩';
@@ -159,7 +160,7 @@ function finishLevel(){level.done=true;const stars=level.deaths===0?3:level.deat
  $('#stars').textContent='★ '+totalStars();const next=level.index+1<LEVELS.length;
  $('#result').innerHTML=`<div class="result-card"><span class="eyebrow">NIVEL ${level.index+1} COMPLETADO</span><h2>${stars===3?'¡Perfecto!':stars===2?'¡Muy bien!':'¡Lo lograste!'}</h2><div class="big-stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div><p>${level.sections.length} caminos correctos · ${level.deaths} ${level.deaths===1?'caída':'caídas'} · ${level.coinsGot} monedas</p><p class="tiny">Las palabras de este nivel: ${level.sections.map(s=>`«${s.word}» → «${s.correct}» (${s.type==='syn'?'sinónimo':'antónimo'})`).join(' · ')}</p><div class="actions"><button class="secondary" id="r-again">Repetir</button>${next?'<button class="primary" id="r-next">Siguiente nivel →</button>':''}<button class="secondary" id="r-menu">Ver niveles</button></div></div>`;
  setTimeout(()=>{$('#result').hidden=false;$('#r-again').onclick=()=>startLevel(level.index);$('#r-menu').onclick=menu;$('#r-next')?.addEventListener('click',()=>startLevel(level.index+1));($('#r-next')||$('#r-again')).focus();},900);}
-function menu(){running=false;level=null;$('#play').hidden=true;$('#menu').hidden=false;$('#stars').textContent='★ '+totalStars();
+function menu(){running=false;level=null;if(PlatformFS.isOn())PlatformFS.exit();$('#play').hidden=true;$('#menu').hidden=false;$('#stars').textContent='★ '+totalStars();
  $('#levels').innerHTML=LEVELS.map((L,i)=>{const s=progress['nivel-'+i],kinds=[...new Set(L.types)].map(t=>t==='syn'?'Sinónimos':'Antónimos').join(' y ');return `<button class="level lvl-theme-${L.theme}" data-level="${i}"><small>NIVEL ${i+1} · ${kinds}</small><b>${L.name}</b><small>${L.types.length} caminos · ${s?'★'.repeat(s)+'☆'.repeat(3-s):'Por descubrir →'}</small></button>`;}).join('');
  document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>startLevel(+b.dataset.level));}
 
@@ -173,5 +174,7 @@ $('#btn-menu').onclick=menu;$('#home').onclick=menu;
 $('#btn-sound').onclick=()=>{muted=!muted;localStorage.setItem('yungaCaminoMute',muted?'1':'0');$('#btn-sound').textContent=muted?'🔇':'🔊';};$('#btn-sound').textContent=muted?'🔇':'🔊';
 $('#btn-restart').onclick=()=>level&&startLevel(level.index);
 document.addEventListener('visibilitychange',()=>{keys={};});
-resize();addEventListener('resize',resize);menu();raf=requestAnimationFrame(loop);
+addEventListener('resize',resize);PlatformFS.init(resize);
+document.querySelector('[data-tool-menu]').onclick=()=>menu();document.querySelector('[data-tool-restart]').onclick=()=>document.querySelector('#btn-restart').click();
+menu();raf=requestAnimationFrame(loop);
 const urlLevel=+new URLSearchParams(location.search).get('nivel');if(urlLevel>=1&&urlLevel<=LEVELS.length)startLevel(urlLevel-1);
