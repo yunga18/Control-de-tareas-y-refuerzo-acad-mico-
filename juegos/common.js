@@ -2,9 +2,9 @@
 // Barra del aula virtual (estilo LMS) y registro de la última actividad abierta.
 // Los juegos mantienen sus propios avances locales.
 (()=>{
-const GAMES={mcm:['Isla MCM','matematicas'],fracciones:['Misión Fracciones','matematicas'],operaciones:['Taller de fracciones','matematicas'],jerarquia:['Jerarquía de operaciones','matematicas'],bioexploradores:['Bioexploradores','ciencias'],endocrino:['Misión Endocrina','ciencias'],oraciones:['El taller de las oraciones','lengua'],multiplicacion:['Repaso de multiplicaciones','matematicas'],romanos:['Números romanos','matematicas'],'bingo-romano':['Bingo romano','matematicas'],sinonimos:['Sinónimos y antónimos','lengua'],'camino-palabras':['Camino de palabras','lengua'],analogias:['Blottito Analogías','lengua']};
+const GAMES={mcm:['Isla MCM','matematicas'],fracciones:['Misión Fracciones','matematicas'],operaciones:['Taller de fracciones','matematicas'],jerarquia:['Jerarquía de operaciones','matematicas'],bioexploradores:['Bioexploradores','ciencias'],endocrino:['Misión Endocrina','ciencias'],oraciones:['El taller de las oraciones','lengua'],multiplicacion:['Repaso de multiplicaciones','matematicas'],romanos:['Números romanos','matematicas'],'bingo-romano':['Bingo romano','matematicas'],sinonimos:['Sinónimos y antónimos','lengua'],'camino-palabras':['Camino de palabras','lengua'],analogias:['Blottito Analogías','lengua'],'to-be':['The verb «to be»','ingles'],food:['Food · Las comidas','ingles'],'aventura-ingles':['Aventura en inglés','ingles']};
 const TRACKED=Object.keys(GAMES).filter(g=>g!=='bingo-romano');
-const COURSES={matematicas:'Matemáticas',ciencias:'Ciencias Naturales',lengua:'Lengua y Literatura'};
+const COURSES={matematicas:'Matemáticas',ciencias:'Ciencias Naturales',lengua:'Lengua y Literatura',ingles:'Inglés'};
 const id=location.pathname.split('/').filter(Boolean).at(-2),game=GAMES[id];
 const E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let meta;try{meta=JSON.parse(localStorage.getItem('yunga-school-focus-v1')||'{}');}catch{meta={};}
