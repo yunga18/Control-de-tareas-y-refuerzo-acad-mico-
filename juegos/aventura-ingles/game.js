@@ -3,7 +3,8 @@
    Física y mapas: engine.js y levels.js · Palabras: ../ingles/data.js */
 (()=>{
 const {T}=AdvEngine,LEVELS=AdvLevels.LEVELS;
-const KEY='yungaAventuraInglesV1',MUTE='yungaAventuraMute',W=960,H=540,STEP=1/120,MAX_HEARTS=5;
+let W=960;
+const KEY='yungaAventuraInglesV1',MUTE='yungaAventuraMute',H=540,STEP=1/120,MAX_HEARTS=5;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plain=h=>String(h).replace(/<[^>]+>/g,'');
@@ -198,7 +199,7 @@ function drawPlayer(p){if(p.inv>0&&Math.floor(p.inv*14)%2)return;const x=p.x,y=p
  ctx.restore();}
 
 /* ---------- Menú de niveles ---------- */
-function menu(){pause();G=null;$('#play').hidden=true;$('#menu').hidden=false;$('#result').hidden=true;$('#stars').textContent='★ '+totalStars();
+function menu(){pause();G=null;if(PlatformFS.isOn())PlatformFS.exit();$('#play').hidden=true;$('#menu').hidden=false;$('#result').hidden=true;$('#stars').textContent='★ '+totalStars();
  for(const world of ['tobe','food'])$(`#levels-${world}`).innerHTML=LEVELS.map((l,i)=>l.world!==world?'':`<button class="level lvl-${l.theme}" data-level="${i}"><small>NIVEL ${i%3+1} · ${esc(l.en)}</small><b>${esc(l.name)}</b><span class="lvl-intro">${esc(l.intro)}</span><small>${progress[l.id]?'★'.repeat(progress[l.id])+'☆'.repeat(3-progress[l.id]):'Por descubrir →'}</small></button>`).join('');
  $$('[data-level]').forEach(b=>b.onclick=()=>startLevel(+b.dataset.level));history.replaceState(null,'',location.pathname+(params.get('mundo')?`?mundo=${params.get('mundo')}`:''));}
 
@@ -217,8 +218,9 @@ soundBtn.onclick=()=>{muted=!muted;try{localStorage.setItem(MUTE,muted?'1':'0');
 $('#home').onclick=menu;
 
 /* Pantalla nítida en pantallas de alta densidad */
-function fit(){const d=Math.min(2,window.devicePixelRatio||1);canvas.width=W*d;canvas.height=H*d;ctx.setTransform(d,0,0,d,0,0);if(G)draw();}
-addEventListener('resize',fit);fit();
+function fit(){const d=Math.min(2,window.devicePixelRatio||1);W=PlatformFS.viewWidth(960,H);if(G)snapCam();canvas.width=W*d;canvas.height=H*d;ctx.setTransform(d,0,0,d,0,0);if(G)draw();}
+addEventListener('resize',fit);PlatformFS.init(fit);
+document.querySelector('[data-tool-menu]').onclick=menu;document.querySelector('[data-tool-restart]').onclick=()=>G&&startLevel(G.i);
 
 const params=new URLSearchParams(location.search),lv=LEVELS.findIndex(l=>l.id===params.get('nivel'));
 menu();if(lv>=0)startLevel(lv);else if(params.get('mundo')){const el=$(`#world-${params.get('mundo')}`);el?.classList.add('highlight');el?.scrollIntoView({block:'start'});}
