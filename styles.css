@@ -4,7 +4,7 @@
   --red:#c8213f;--green:#357a32;--green-soft:#e3f1e2;--amber:#8a5a00;--amber-soft:#fff3d6;
   --ink:#1d2125;--muted:#6a737b;--line:#dee2e6;--line-strong:#ced4da;--bg:#fff;--bg-soft:#f8f9fa;--bg-grey:#f1f3f5;
   --navbar:60px;--drawer:285px;--radius:.5rem;--radius-sm:.375rem;
-  --math:#1f5fbf;--science:#2f7d4a;--language:#7a3f9d;
+  --math:#1f5fbf;--science:#2f7d4a;--language:#7a3f9d;--english:#b8420f;
   --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box}
@@ -105,7 +105,8 @@ body.drawer-open .drawer{transform:none;visibility:visible}
 .course-image{height:110px;display:grid;place-items:center;color:#fff;background-color:var(--c);
   background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.09) 0 14px,transparent 14px 28px),radial-gradient(circle at 85% 20%,rgba(255,255,255,.18) 0 22%,transparent 23%),radial-gradient(circle at 10% 95%,rgba(0,0,0,.12) 0 25%,transparent 26%)}
 .course-image span{font-weight:800;font-size:1.9rem;letter-spacing:-.5px;opacity:.95}
-.course-image.math{--c:var(--math)}.course-image.science{--c:var(--science)}.course-image.language{--c:var(--language)}
+.course-image.math{--c:var(--math)}.course-image.science{--c:var(--science)}.course-image.language{--c:var(--language)}.course-image.english{--c:var(--english)}
+.food-strip{font-size:1.05rem;background:#fff4ec;border:1px solid #f6d2bd;border-radius:var(--radius-sm);padding:8px 12px}
 .course-grid.as-list{grid-template-columns:1fr}
 .course-grid.as-list .course-card{flex-direction:row}
 .course-grid.as-list .course-card>a{flex:0 0 180px}
